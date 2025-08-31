@@ -1,0 +1,55 @@
+/* src/App.css */
+
+/* Remove default margin and set background color */
+body {
+  margin: 0;
+  background-color: #0d0d1e;
+  color: white;
+  font-family: sans-serif;
+  overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+/* The DotGrid background is now fixed to the viewport */
+.dot-grid-background {
+  position: fixed; /* This is the key change */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* Place it behind all content */
+  opacity: 0; /* Start invisible for animation */
+}
+
+/* Both sections will take up the full height of the screen */
+.landing-section,
+.profile-section {
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  align-items: center;    /* This keeps the card vertically centered */
+  justify-items: start; /* This aligns the card to the left */
+  padding-left: 5vw;      /* This adds space from the left edge */
+  box-sizing: border-box;
+  position: relative; /* For proper stacking context */
+}
+
+/* Profile section specific styles for animation */
+.profile-section {
+  opacity: 0; /* Start invisible for animation */
+}
+
+/* Styles for the "Scroll Down" text */
+.scroll-down-prompt h1 {
+  font-size: 3rem;
+  margin-bottom: 0;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+.scroll-down-prompt span {
+  font-size: 3rem;
+}
+
+/* Custom nav styles */
+.custom-nav {
+  margin-bottom: 2rem;
+}
