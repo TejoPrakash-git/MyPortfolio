@@ -4,10 +4,26 @@ import PillNav from './components/PillNav';
 import logo from './assets/logo.png';
 import ProfileCard from './components/ProfileCard';
 import DotGrid from './components/DotGrid';
+import ScrollStack, { ScrollStackItem } from './components/ScrollStack';
+import CircularGallery from './components/CircularGallery';
+import LogoLoop from './components/LogoLoop';
+import { SiReact, SiNextdotjs, SiTypescript, SiTailwindcss } from 'react-icons/si';
 import './App.css';
-
-// Import GSAP and required plugins
 import { gsap } from 'gsap';
+
+const techLogos = [
+  { node: <SiReact />, title: "React", href: "https://react.dev" },
+  { node: <SiNextdotjs />, title: "Next.js", href: "https://nextjs.org" },
+  { node: <SiTypescript />, title: "TypeScript", href: "https://www.typescriptlang.org" },
+  { node: <SiTailwindcss />, title: "Tailwind CSS", href: "https://tailwindcss.com" },
+];
+
+const imageLogos = [
+  { src: "/logos/company1.png", alt: "Company 1", href: "https://company1.com" },
+  { src: "/logos/company2.png", alt: "Company 2", href: "https://company2.com" },
+  { src: "/logos/company3.png", alt: "Company 3", href: "https://company3.com" },
+];
+
 
 function App() {
   useEffect(() => {
@@ -58,12 +74,28 @@ function App() {
         </div>
       </section>
 
+      {/* for Know Tech Section */}
+      <div style={{ height: '200px', position: 'relative', overflow: 'hidden'}}>
+        <LogoLoop
+          logos={techLogos}
+          speed={120}
+          direction="left"
+          logoHeight={48}
+          gap={40}
+          pauseOnHover
+          scaleOnHover
+          fadeOut
+          fadeOutColor="#ffffff"
+          ariaLabel="Technology partners"
+        />
+      </div>
+
      
       <section className="profile-section">
         <ProfileCard
           name="Tejo Prakash"
           title="Software Engineer"
-          handle="TejoPrkash-git"
+          handle="TejoPrakash-git"
           status="Online"
           contactText="Contact Me"
           avatarUrl="/avatar.jpg"
@@ -73,6 +105,26 @@ function App() {
         />
       </section>
 
+      {/* For Projects Section */}
+      <ScrollStack>
+          <ScrollStackItem>
+            <h2>Card 1</h2>
+            <p>This is the first card in the stack</p>
+          </ScrollStackItem>
+          <ScrollStackItem>
+            <h2>Card 2</h2>
+            <p>This is the second card in the stack</p>
+          </ScrollStackItem>
+          <ScrollStackItem>
+            <h2>Card 3</h2>
+            <p>This is the third card in the stack</p>
+          </ScrollStackItem>
+        </ScrollStack>
+
+      {/* for About Section */}
+      <div style={{ height: '600px', position: 'relative' }}>
+  <CircularGallery bend={3} textColor="#ffffff" borderRadius={0.05} scrollEase={0.02}/>
+        </div>
     
       <div className="dot-grid-background">
         <DotGrid
